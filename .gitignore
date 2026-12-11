@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# ptpython runtime files
+history
+
+# Backups made by setup.ps1
+*.bak-*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

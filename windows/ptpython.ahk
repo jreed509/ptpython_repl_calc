@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
-ptconsoleLauncher := "C:\Users\jreed\.ptpython\launch_ptpython.bat"
+ptconsoleLauncher := A_ScriptDir "\launch_ptpython.bat"
 ptconsoleWinTitle := "Python REPL (ptpython) ahk_exe WindowsTerminal.exe"
 
 previousWindow := 0

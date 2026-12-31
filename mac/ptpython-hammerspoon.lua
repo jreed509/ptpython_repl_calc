@@ -1,4 +1,4 @@
-local ptconsoleCommand = "/Users/jreed509/Library/Mobile Documents/com~apple~CloudDocs/Documents/Engineering Tools/PC Calculator App/calculator/ptpython_repl_calc/launch_ptpython.command"
+local ptconsoleCommand = "/Users/jreed509/Documents/ptpython_repl_calc/mac/launch_ptpython.command"
 local ptconsolePID = nil
 
 hs.hotkey.bind({"cmd", "shift", "alt"}, "F6", function()

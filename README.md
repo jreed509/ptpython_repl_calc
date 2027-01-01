@@ -11,7 +11,8 @@ A [ptpython](https://github.com/prompt-toolkit/ptpython) setup used as a pop-up 
 | `windows/launch_ptpython.bat` | Starts ptpython from the conda env |
 | `windows/ptpython.ahk` | AutoHotkey v2 script for the `Ctrl+Alt+Shift+F6` hotkey |
 | `windows/ptpython.ini` | Old runtime state from an earlier AHK script, not used by the current one |
-| `mac/launch_ptpython.command` | Starts ptpython from the repo's `.venv` in Terminal |
+| `mac/setup.sh` | Mac setup script. Installs the calculator outside Documents so the hotkey works from any app |
+| `mac/launch_ptpython.command` | Starts ptpython from the `.venv` next to it in Terminal |
 | `mac/toggle_ptpython.applescript` | Opens, focuses or minimizes the calculator window. Run from an Apple Shortcuts hotkey (`Ctrl+F12`) |
 | `mac/ptpython-hammerspoon.lua` | Older Hammerspoon 1 hotkey (`Cmd+Shift+Alt+F6`), not needed with Shortcuts |
 | `setup.ps1` | Windows setup script |
@@ -71,19 +72,18 @@ The AHK script finds `launch_ptpython.bat` next to itself, so the repo can live 
 
 ## Install on Mac
 
-1. From the repo folder, create the environment with [uv](https://docs.astral.sh/uv/):
+1. Install [uv](https://docs.astral.sh/uv/), then run the setup script from the repo folder:
 
    ```bash
-   uv venv && uv pip install ptpython numpy pint pandas
+   mac/setup.sh
    ```
 
-2. Run `mac/launch_ptpython.command` to check that it starts. It uses the repo's `.venv` and `config/config.py`, so there is no config to copy.
-3. If the repo is in a different folder, change `launcher` at the top of `mac/toggle_ptpython.applescript` to match.
-4. In the Shortcuts app, create a shortcut with a **Run AppleScript** action and replace its contents with `mac/toggle_ptpython.applescript`.
-5. In the shortcut's details, add the keyboard shortcut `Ctrl+F12` (`Fn+Ctrl+F12` on a MacBook).
-6. Press it once and allow Shortcuts to control Terminal.
+   It installs the config, scripts and Python environment to `~/.local/share/ptpython_repl_calc`, then prints one line starting with `run script`.
+2. In the Shortcuts app, create a shortcut with a **Run AppleScript** action and replace its contents with that line.
+3. In the shortcut's details, add the keyboard shortcut `Ctrl+F12` (`Fn+Ctrl+F12` on a MacBook).
+4. Press it once and allow Shortcuts to control Terminal.
 
-The script is copied into Shortcuts, so paste it again after editing the file.
+Run `mac/setup.sh` again after editing `config/config.py` or the scripts in `mac`. The shortcut itself doesn't need to change.
 
 #### If the hotkey only makes a ping sound
 
@@ -114,6 +114,10 @@ Shortcuts can save an F-key hotkey with an extra numeric keypad flag (`#`) that 
    ```
 
 If it still pings, log out and back in. Setting the key again in Shortcuts may bring the flag back.
+
+#### If Terminal says `can't open input file`
+
+The shortcut is running the launcher from a protected folder such as Documents. macOS can apply the permissions of the app that was in front when the hotkey was pressed, so it works from some apps and not others. Run `mac/setup.sh` and make sure the shortcut contains only the line it prints.
 
 ### Hammerspoon hotkey (older alternative)
 
